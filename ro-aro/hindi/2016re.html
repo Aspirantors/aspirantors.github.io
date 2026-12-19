@@ -85,7 +85,7 @@ function go(i){if(i<0||i>=Q.length)return;cur=i;var q=Q[i],h='<span class="qn">�
  document.getElementById('qc').innerHTML=h;upd();save();window.scrollTo(0,0)}
 function pick(k){var n=Q[cur].n;if(ans[n]===k)delete ans[n];else ans[n]=k;save();go(cur)}
 function clearAns(){delete ans[Q[cur].n];save();go(cur)}
-function upd(){var c=Object.keys(ans).length;document.getElementById('cn').textContent='प्रश्न '+Q[cur].n+'/'+Q.length+' • हल किए: '+c;
+function upd(){var c=Object.keys(ans).length;document.getElementById('cn').textContent='प्रश्न '+Q[cur].n+(Q[cur].n===cur+1?'':' • '+(cur+1))+'/'+Q.length+' • हल किए: '+c;
  var b=document.getElementById('pal').children;for(var i=0;i<b.length;i++){b[i].className=(ans[Q[i].n]!==undefined?'an':'')+(i===cur?' cur':'')}}
 function buildPal(){var p=document.getElementById('pal');p.innerHTML='';Q.forEach(function(q,i){var b=document.createElement('button');b.textContent=q.n;b.onclick=function(){go(i)};p.appendChild(b)})}
 function togglePal(){document.getElementById('pal').classList.toggle('show')}
