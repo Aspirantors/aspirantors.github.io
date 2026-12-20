@@ -92,12 +92,12 @@ input[type=text]{width:100%;padding:12px;border:2px solid #111;border-radius:10p
 <li><b class="n">4</b><span>स्क्रीन पर अपना चेहरा दिखे, तब <b>“टेस्ट शुरू करें”</b> पर टच करें।</span></li>
 </ol>
 
-<div class="consent"><b>&#128274; कैमरा और फ़ोटो के बारे में (ज़रूर पढ़ें)</b>
+<div class="consent"><b>&#128274; कैमरा और निगरानी के बारे में (ज़रूर पढ़ें)</b>
 <ul>
 <li>टेस्ट के दौरान आपके फ़ोन का <b>आगे वाला कैमरा चालू</b> रहेगा।</li>
-<li>हमारा सिस्टम <b>बीच-बीच में</b> आपकी गतिविधि पर नज़र रखेगा और आपकी <b>फ़ोटो</b> ले सकता है।</li>
+<li>हमारा सिस्टम <b>बीच-बीच में</b> आपकी गतिविधि पर नज़र रखेगा।</li>
 <li>टेस्ट छोड़कर <b>दूसरा ऐप, YouTube, ChatGPT या दूसरा टैब</b> खोला तो वह <b>पकड़ में आएगा</b> और आपके <b>रिज़ल्ट के साथ एडमिन तक जाएगा</b>।</li>
-<li>फ़ोटो सिर्फ़ <b>नकल रोकने</b> के लिए हैं और टेस्ट के बाद <b>मिटा दी जाएँगी</b>।</li>
+<li>कैमरा <b>ढकने या बंद करने</b> पर भी वह पकड़ में आएगा।</li>
 </ul></div>
 
 <div class="tap">&#128071; यहाँ अपना नाम लिखें</div>
@@ -145,7 +145,7 @@ var Q=[
 {h:"‘कमल’ का पर्यायवाची शब्द <u>नहीं</u> है :",o:["पंकज","जलज","सरोज","जलद"],a:3,y:"जलद का अर्थ बादल है। पंकज, जलज, सरोज कमल के पर्याय हैं।"},
 {h:"गंगा और यमुना नदियों का संगम किस नगर में होता है?",o:["वाराणसी","प्रयागराज","कानपुर","मिर्ज़ापुर"],a:1,y:"प्रयागराज में गंगा-यमुना (और मान्य सरस्वती) का संगम होता है।"}
 ];
-var DUR=60, GAP_MIN=10, GAP_MAX=20; // सैंपल: 5 मिनट; फ़ोटो बेतरतीब अंतराल पर (असली मॉक में 2 से 6 मिनट)
+var DUR=45, GAP_MIN=10, GAP_MAX=20; // सैंपल: 5 मिनट; फ़ोटो बेतरतीब अंतराल पर (असली मॉक में 2 से 6 मिनट)
 var rawName='',ans={},cur=0,t0=0,tick=null,shotT=null,name='',stream=null,shots=[],leaves=[],leftAt=0,awayTotal=0,camOff=[],done=false;
 function $(i){return document.getElementById(i)}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -162,8 +162,8 @@ function camHelp(kind){
  else {h='<b>कैमरा चालू नहीं हो पाया।</b><br>कोई दूसरा ऐप (जैसे वीडियो कॉल) कैमरा चला रहा हो तो उसे बंद करें, फिर लाल बटन दोबारा दबाएँ।'}
  var e=$('camErr');e.innerHTML=h;e.classList.remove('hide')}
 
-function getCam(){var c=document.createElement('canvas');c.width=320;c.height=240;var x=c.getContext('2d'),n=0;
- setInterval(function(){n++;x.fillStyle='#3a6';x.fillRect(0,0,320,240);x.fillStyle='#fc6';x.beginPath();x.arc(160,120,60,0,7);x.fill()},100);
+function getCam(){var c=document.createElement('canvas');c.width=320;c.height=240;var x=c.getContext('2d');
+ setInterval(function(){x.fillStyle='#3a6';x.fillRect(0,0,320,240);x.fillStyle='#fc6';x.beginPath();x.arc(160,120,60,0,7);x.fill()},100);
  return Promise.resolve(c.captureStream(10))}
 function startCam(){
  rawName=$('nm').value.trim();name=esc(rawName);
@@ -180,12 +180,12 @@ function reCam(){getCam().then(function(s){stream=s;$('cv').srcObject=s;watchTra
 function camLive(){return stream&&stream.getVideoTracks().some(function(t){return t.readyState==='live'})}
 
 function snap(why){
- var v=$('cv');if(!v.videoWidth||!camLive()){shots.push({t:Date.now(),why:why,img:null,dark:true});return}
+ var v=$('cv');if(!v.videoWidth||!camLive()){shots.push({t:Date.now(),why:why,dark:true});return}
  var c=document.createElement('canvas'),w=240,h=Math.round(240*v.videoHeight/v.videoWidth);c.width=w;c.height=h;
  var x=c.getContext('2d');x.drawImage(v,0,0,w,h);
  var d=x.getImageData(0,0,w,h).data,sum=0;for(var i=0;i<d.length;i+=16){sum+=d[i]+d[i+1]+d[i+2]}
  var avg=sum/(d.length/16)/3;
- shots.push({t:Date.now(),why:why,img:c.toDataURL('image/jpeg',0.6),dark:avg<35});
+ shots.push({t:Date.now(),why:why,dark:avg<35});
  var b=$('camBox');b.classList.add('pulse');setTimeout(function(){b.classList.remove('pulse')},900)}
 function nextShot(){shotT=setTimeout(function(){snap('बीच में');nextShot()},(GAP_MIN+Math.random()*(GAP_MAX-GAP_MIN))*1000)}
 
@@ -220,19 +220,16 @@ function finish(){if(done)return;done=true;clearInterval(tick);clearTimeout(shot
  var dark=shots.filter(function(s){return s.dark}).length;
  var clean=leaves.length===0&&dark===0&&camOff.length===0;
  var lv=leaves.map(function(l){return clock(l.t)+' ('+l.s+' सेकंड)'}).join(', ');
- var msg='*Aspirantors | RO/ARO मॉक (सैंपल) रिज़ल्ट*\nनाम: '+(rawName||'-')+'\nअंक: '+f2(m)+' / '+Q.length+'\nसही: '+c+' | गलत: '+w+' | छोड़े: '+u+'\nसमय: '+mins+' मिनट\n'+(leaves.length?'⚠️ टेस्ट छोड़कर दूसरा ऐप/टैब खोला: '+leaves.length+' बार, कुल '+awayTotal+' सेकंड\nकब: '+lv:'✅ टेस्ट के बीच दूसरा ऐप/टैब नहीं खोला')+'\nफ़ोटो ली गईं: '+shots.length+(dark?' | अँधेरी/ढकी फ़ोटो: '+dark:'');
+ var msg='*Aspirantors | RO/ARO मॉक (सैंपल) रिज़ल्ट*\nनाम: '+(rawName||'-')+'\nअंक: '+f2(m)+' / '+Q.length+'\nसही: '+c+' | गलत: '+w+' | छोड़े: '+u+'\nसमय: '+mins+' मिनट\n'+
+  (leaves.length?'⚠️ टेस्ट छोड़कर दूसरा ऐप/टैब खोला: '+leaves.length+' बार, कुल '+awayTotal+' सेकंड\nकब: '+lv:'✅ टेस्ट के बीच दूसरा ऐप/टैब नहीं खोला')+
+  (dark?'\n⚠️ कैमरा ढका/अँधेरा मिला: '+dark+' बार':'')+(camOff.length?'\n⚠️ कैमरा बीच में बंद हुआ: '+camOff.length+' बार':'');
  var h='<div class="card res"><div>'+name+', आपका स्कोर</div><div class="big">'+f2(m)+' <small style="font-size:20px;color:#111">/ '+Q.length+'</small></div>'+
  '<div class="grid4"><div><b>'+c+'</b>सही</div><div><b>'+w+'</b>गलत</div><div><b>'+u+'</b>छोड़े</div><div><b>'+acc+'%</b>शुद्धता</div></div>'+
- '<div class="must">&#9888;&#65039; टेस्ट अभी जमा नहीं हुआ है। अपना रिज़ल्ट और निगरानी रिपोर्ट एडमिन को भेजना ज़रूरी है। WhatsApp खुलने पर <b>Send (&#10148;)</b> ज़रूर दबाएँ।</div>'+
+ '<div class="flag '+(clean?'g':'r')+'" style="text-align:left">'+(clean?'&#9989; निगरानी रिपोर्ट: कोई गड़बड़ी नहीं मिली':'&#9888;&#65039; निगरानी रिपोर्ट: आपने टेस्ट के बीच दूसरा ऐप/टैब <b>'+leaves.length+' बार</b> खोला (कुल '+awayTotal+' सेकंड)'+(dark?'<br>कैमरा ढका/अँधेरा मिला: <b>'+dark+' बार</b>':'')+(camOff.length?'<br>कैमरा बीच में बंद हुआ: <b>'+camOff.length+' बार</b>':''))+'</div>'+
+ (leaves.length?'<ul class="log" style="text-align:left">'+leaves.map(function(l){return'<li>'+clock(l.t)+' पर '+l.s+' सेकंड टेस्ट से बाहर</li>'}).join('')+'</ul>':'')+
+ '<div class="must">&#9888;&#65039; टेस्ट अभी जमा नहीं हुआ है। अपना रिज़ल्ट और यह निगरानी रिपोर्ट एडमिन को भेजना ज़रूरी है। WhatsApp खुलने पर <b>Send (&#10148;)</b> ज़रूर दबाएँ।</div>'+
  '<div class="tap">&#128073; टेस्ट जमा करने के लिए यहाँ टच करें</div>'+
  '<a class="btn wa full" href="https://wa.me/919454650080?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">रिज़ल्ट जमा करें (WhatsApp)</a></div>';
- h+='<div class="card tch"><span class="lbl">सिर्फ़ सैंपल में: बच्चों को यह हिस्सा नहीं दिखेगा</span><h2>निगरानी रिपोर्ट: '+name+'</h2>'+
- '<div class="flag '+(clean?'g':'r')+'">'+(clean?'&#9989; कोई गड़बड़ी नहीं मिली':'&#9888;&#65039; ध्यान दें: नीचे की बातें दर्ज हुईं')+'</div>'+
- '<ul class="log"><li>टेस्ट छोड़कर दूसरा ऐप/टैब खोला: <b>'+leaves.length+' बार</b>, कुल <b>'+awayTotal+' सेकंड</b></li>';
- leaves.forEach(function(l){h+='<li>'+clock(l.t)+' पर '+l.s+' सेकंड बाहर रहे</li>'});
- h+='<li>फ़ोटो ली गईं: <b>'+shots.length+'</b>'+(dark?', जिनमें <b>'+dark+'</b> अँधेरी या ढकी हुई':'')+'</li>'+(camOff.length?'<li>कैमरा बीच में बंद हुआ: <b>'+camOff.length+' बार</b></li>':'')+'</ul>';
- h+='<div class="shots">';shots.forEach(function(s){h+='<figure>'+(s.img?'<img src="'+s.img+'" alt="">':'<div style="aspect-ratio:4/3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px">फ़ोटो नहीं मिली</div>')+'<figcaption'+(s.dark?' class="dk"':'')+'>'+clock(s.t)+'<br>'+s.why+(s.dark?' • अँधेरी':'')+'</figcaption></figure>'});
- h+='</div><p class="note">ऐप बदलने की गिनती और समय ऊपर के WhatsApp संदेश में आप तक पहुँचते हैं। फ़ोटो अभी सिर्फ़ इसी फ़ोन में हैं और पेज बंद करते ही मिट जाती हैं।</p></div>';
  h+='<div class="card"><h2>उत्तर देखें</h2>';Q.forEach(function(q,i){var a=ans[i];h+='<div style="margin:12px 0;border-top:1px solid #ddd;padding-top:10px"><span class="qn">प्रश्न '+(i+1)+'</span><div class="qh">'+q.h+'</div>';
  q.o.forEach(function(o,k){var cl=k===q.a?' right':(k===a?' bad':'');h+='<div class="opt'+cl+'"><span class="l">'+L(k)+'</span><span class="t">'+o+'</span></div>'});
  h+='<div class="note">'+(a===undefined?'आपने यह प्रश्न छोड़ा।':(a===q.a?'आपका उत्तर सही है।':'आपका उत्तर ('+L(a)+') गलत, सही उत्तर ('+L(q.a)+')।'))+'</div><div class="yd"><b>याद रखें :</b> '+q.y+'</div></div>'});
