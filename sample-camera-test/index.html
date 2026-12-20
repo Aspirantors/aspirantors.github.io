@@ -58,6 +58,9 @@ input[type=text]{width:100%;padding:12px;border:2px solid #111;border-radius:10p
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none;align-items:center;justify-content:center;padding:18px}
 .modal .card{max-width:420px;box-shadow:0 3px 0 #d9141b}
 .pad{height:150px}
+.watch{background:#111;color:#fff;border-left:5px solid #d9141b;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.5;font-weight:600;margin-bottom:12px}
+.cam.pulse{border-color:#ffd23f;box-shadow:0 0 0 4px rgba(255,210,63,.6)}
+.must{background:#fff1f1;border:2px solid #d9141b;border-radius:10px;padding:9px 12px;font-size:14.5px;font-weight:700;color:#7a0a0e;margin:10px 0 4px;text-align:left}
 /* result */
 .res{text-align:center}.big{font-size:44px;font-weight:900;color:#d9141b}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.grid4 div{background:#111;color:#fff;border-radius:10px;padding:10px 4px;font-size:13px}.grid4 b{display:block;font-size:22px;color:#f5c518}
@@ -92,10 +95,9 @@ input[type=text]{width:100%;padding:12px;border:2px solid #111;border-radius:10p
 <div class="consent"><b>&#128274; कैमरा और फ़ोटो के बारे में (ज़रूर पढ़ें)</b>
 <ul>
 <li>टेस्ट के दौरान आपके फ़ोन का <b>आगे वाला कैमरा चालू</b> रहेगा।</li>
-<li>हर <b>1 मिनट</b> पर आपकी एक <b>फ़ोटो</b> ली जाएगी। वीडियो नहीं बनेगा।</li>
-<li>टेस्ट छोड़कर <b>दूसरा ऐप या टैब खोलने</b> पर वह दर्ज हो जाएगा।</li>
-<li>फ़ोटो सिर्फ़ <b>नकल रोकने</b> के लिए हैं। रिज़ल्ट के बाद ये <b>मिटा दी जाएँगी</b>।</li>
-<li>इस सैंपल में फ़ोटो <b>कहीं नहीं भेजी जातीं</b>, सिर्फ़ इसी फ़ोन में रहती हैं और पेज बंद करते ही मिट जाती हैं।</li>
+<li>हमारा सिस्टम <b>बीच-बीच में</b> आपकी गतिविधि पर नज़र रखेगा और आपकी <b>फ़ोटो</b> ले सकता है।</li>
+<li>टेस्ट छोड़कर <b>दूसरा ऐप, YouTube, ChatGPT या दूसरा टैब</b> खोला तो वह <b>पकड़ में आएगा</b> और आपके <b>रिज़ल्ट के साथ एडमिन तक जाएगा</b>।</li>
+<li>फ़ोटो सिर्फ़ <b>नकल रोकने</b> के लिए हैं और टेस्ट के बाद <b>मिटा दी जाएँगी</b>।</li>
 </ul></div>
 
 <div class="tap">&#128071; यहाँ अपना नाम लिखें</div>
@@ -111,7 +113,7 @@ input[type=text]{width:100%;padding:12px;border:2px solid #111;border-radius:10p
 <h2>&#128247; क्या आपका चेहरा दिख रहा है?</h2>
 <video id="pv" class="prev" autoplay muted playsinline></video>
 <div class="ok">&#9989; कैमरा चालू है। फ़ोन ऐसे पकड़ें कि पूरा चेहरा दिखे।</div>
-<div class="warn">&#9888;&#65039; टेस्ट के बीच में <b>दूसरा ऐप, WhatsApp या YouTube न खोलें</b>। खोलने पर वह दर्ज हो जाएगा और शिक्षक को दिखेगा।</div>
+<div class="warn">&#9888;&#65039; टेस्ट के बीच में <b>दूसरा ऐप, YouTube, ChatGPT या टैब न खोलें</b>। खोला तो पकड़ में आएगा और आपके रिज़ल्ट के साथ एडमिन तक जाएगा।</div>
 <div class="tap">&#128073; टेस्ट शुरू करने के लिए यहाँ टच करें</div>
 <button class="btn full" onclick="beginTest()">टेस्ट शुरू करें &#9654;</button>
 </div></div>
@@ -120,7 +122,7 @@ input[type=text]{width:100%;padding:12px;border:2px solid #111;border-radius:10p
 <div id="s3" class="hide">
 <div class="bar"><span class="live"><i></i>टेस्ट लाइव है</span><span class="timer" id="tm">05:00</span><span class="cnt" id="cn"></span>
 <span class="sp"><button class="btn dark" style="padding:8px 14px;font-size:14px" onclick="submitAsk()">सबमिट</button></span></div>
-<div class="wrap"><div class="card" id="qc"></div>
+<div class="wrap"><div class="watch">&#128269; सिस्टम बीच-बीच में आपकी गतिविधि देख रहा है। दूसरा ऐप, YouTube, ChatGPT या टैब खोला तो पकड़ में आएगा और रिज़ल्ट के साथ एडमिन तक जाएगा।</div><div class="card" id="qc"></div>
 <div class="nav"><button class="btn ghost" onclick="go(cur-1)">&#9664; पिछला</button><button class="btn" onclick="go(cur+1)">अगला &#9654;</button></div>
 <div class="pad"></div></div>
 <div class="cam" id="camBox"><video id="cv" autoplay muted playsinline></video><div>&#128308; आप पर <b>नज़र</b> रखी जा रही है</div></div>
@@ -131,7 +133,7 @@ input[type=text]{width:100%;padding:12px;border:2px solid #111;border-radius:10p
 <div class="flash" id="flash"></div>
 <div class="toast" id="toast"></div>
 <div class="modal" id="back"><div class="card"><h2 style="color:#d9141b">&#9888;&#65039; आपने टेस्ट छोड़कर दूसरा ऐप खोला</h2>
-<p style="font-size:15.5px;line-height:1.6">यह दर्ज हो गया है और शिक्षक को दिखेगा। अब तक: <b id="bc">1</b> बार, कुल <b id="bt">0</b> सेकंड टेस्ट से बाहर।</p>
+<p style="font-size:15.5px;line-height:1.6">यह पकड़ में आ गया है और आपके रिज़ल्ट के साथ एडमिन तक जाएगा। अब तक: <b id="bc">1</b> बार, कुल <b id="bt">0</b> सेकंड टेस्ट से बाहर।</p>
 <div class="tap">&#128073; टेस्ट पर लौटने के लिए यहाँ टच करें</div>
 <button class="btn full" onclick="closeBack()">ठीक है, टेस्ट जारी रखें</button></div></div>
 
@@ -143,8 +145,8 @@ var Q=[
 {h:"‘कमल’ का पर्यायवाची शब्द <u>नहीं</u> है :",o:["पंकज","जलज","सरोज","जलद"],a:3,y:"जलद का अर्थ बादल है। पंकज, जलज, सरोज कमल के पर्याय हैं।"},
 {h:"गंगा और यमुना नदियों का संगम किस नगर में होता है?",o:["वाराणसी","प्रयागराज","कानपुर","मिर्ज़ापुर"],a:1,y:"प्रयागराज में गंगा-यमुना (और मान्य सरस्वती) का संगम होता है।"}
 ];
-var DUR=300, SHOT_EVERY=60; // सैंपल: 5 मिनट, हर 1 मिनट पर फ़ोटो
-var ans={},cur=0,t0=0,tick=null,shotT=null,name='',stream=null,shots=[],leaves=[],leftAt=0,awayTotal=0,camOff=[],done=false;
+var DUR=300, GAP_MIN=50, GAP_MAX=110; // सैंपल: 5 मिनट; फ़ोटो बेतरतीब अंतराल पर (असली मॉक में 2 से 6 मिनट)
+var rawName='',ans={},cur=0,t0=0,tick=null,shotT=null,name='',stream=null,shots=[],leaves=[],leftAt=0,awayTotal=0,camOff=[],done=false;
 function $(i){return document.getElementById(i)}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function show(id){['s1','s2','s3','s4'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});window.scrollTo(0,0)}
@@ -162,7 +164,7 @@ function camHelp(kind){
 
 function getCam(){return navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false})}
 function startCam(){
- name=esc($('nm').value.trim());
+ rawName=$('nm').value.trim();name=esc(rawName);
  if(!name){toast('👇 पहले अपना नाम लिखें',2500);$('nm').focus();return}
  $('camErr').classList.add('hide');
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.isSecureContext){camHelp('none');return}
@@ -182,14 +184,14 @@ function snap(why){
  var d=x.getImageData(0,0,w,h).data,sum=0;for(var i=0;i<d.length;i+=16){sum+=d[i]+d[i+1]+d[i+2]}
  var avg=sum/(d.length/16)/3;
  shots.push({t:Date.now(),why:why,img:c.toDataURL('image/jpeg',0.6),dark:avg<35});
- var f=$('flash');f.style.opacity='.85';setTimeout(function(){f.style.opacity='0'},120);
- toast('📸 आपकी फ़ोटो ली गई',1600)}
+ var b=$('camBox');b.classList.add('pulse');setTimeout(function(){b.classList.remove('pulse')},900)}
+function nextShot(){shotT=setTimeout(function(){snap('बीच में');nextShot()},(GAP_MIN+Math.random()*(GAP_MAX-GAP_MIN))*1000)}
 
 function beginTest(){
  $('cv').srcObject=stream;watchTrack();show('s3');t0=Date.now();go(0);
  tick=setInterval(timer,1000);timer();
  setTimeout(function(){snap('शुरुआत')},1500);
- shotT=setInterval(function(){snap('हर मिनट')},SHOT_EVERY*1000);
+ nextShot();
  document.addEventListener('visibilitychange',onVis)}
 function onVis(){if(done)return;
  if(document.hidden){leftAt=Date.now()}
@@ -209,24 +211,26 @@ function pick(k){if(ans[cur]===k)delete ans[cur];else ans[cur]=k;go(cur)}
 function submitAsk(){var c=Object.keys(ans).length;if(confirm('आपने '+c+' प्रश्न हल किए हैं। क्या टेस्ट सबमिट करें?'))finish()}
 function f2(x){return(Math.round(x*100)/100).toString()}
 
-function finish(){if(done)return;done=true;clearInterval(tick);clearInterval(shotT);document.removeEventListener('visibilitychange',onVis);closeBack();
+function finish(){if(done)return;done=true;clearInterval(tick);clearTimeout(shotT);document.removeEventListener('visibilitychange',onVis);closeBack();
  if(stream)stream.getTracks().forEach(function(t){t.stop()});
  var c=0,w=0,u=0;Q.forEach(function(q,i){var a=ans[i];if(a===undefined)u++;else if(a===q.a)c++;else w++});var m=c-w/3;
  var mins=Math.max(1,Math.round((Date.now()-t0)/60000)),acc=(c+w)?Math.round(100*c/(c+w)):0;
  var dark=shots.filter(function(s){return s.dark}).length;
  var clean=leaves.length===0&&dark===0&&camOff.length===0;
- var msg='*Aspirantors | RO/ARO मॉक (सैंपल) रिज़ल्ट*\nनाम: '+(name||'-')+'\nअंक: '+f2(m)+' / '+Q.length+'\nसही: '+c+' | गलत: '+w+' | छोड़े: '+u+'\nसमय: '+mins+' मिनट\nटेस्ट छोड़कर दूसरा ऐप खोला: '+leaves.length+' बार ('+awayTotal+' सेकंड)\nफ़ोटो ली गईं: '+shots.length+(dark?' | अँधेरी/ढकी फ़ोटो: '+dark:'');
+ var lv=leaves.map(function(l){return clock(l.t)+' ('+l.s+' सेकंड)'}).join(', ');
+ var msg='*Aspirantors | RO/ARO मॉक (सैंपल) रिज़ल्ट*\nनाम: '+(rawName||'-')+'\nअंक: '+f2(m)+' / '+Q.length+'\nसही: '+c+' | गलत: '+w+' | छोड़े: '+u+'\nसमय: '+mins+' मिनट\n'+(leaves.length?'⚠️ टेस्ट छोड़कर दूसरा ऐप/टैब खोला: '+leaves.length+' बार, कुल '+awayTotal+' सेकंड\nकब: '+lv:'✅ टेस्ट के बीच दूसरा ऐप/टैब नहीं खोला')+'\nफ़ोटो ली गईं: '+shots.length+(dark?' | अँधेरी/ढकी फ़ोटो: '+dark:'');
  var h='<div class="card res"><div>'+name+', आपका स्कोर</div><div class="big">'+f2(m)+' <small style="font-size:20px;color:#111">/ '+Q.length+'</small></div>'+
  '<div class="grid4"><div><b>'+c+'</b>सही</div><div><b>'+w+'</b>गलत</div><div><b>'+u+'</b>छोड़े</div><div><b>'+acc+'%</b>शुद्धता</div></div>'+
- '<div class="tap">&#128073; रिज़ल्ट सर को भेजने के लिए यहाँ टच करें</div>'+
- '<a class="btn wa full" href="https://wa.me/919454650080?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">रिज़ल्ट WhatsApp पर भेजें</a></div>';
- h+='<div class="card tch"><span class="lbl">शिक्षक को यह दिखेगा</span><h2>निगरानी रिपोर्ट: '+name+'</h2>'+
+ '<div class="must">&#9888;&#65039; टेस्ट अभी जमा नहीं हुआ है। अपना रिज़ल्ट और निगरानी रिपोर्ट एडमिन को भेजना ज़रूरी है। WhatsApp खुलने पर <b>Send (&#10148;)</b> ज़रूर दबाएँ।</div>'+
+ '<div class="tap">&#128073; टेस्ट जमा करने के लिए यहाँ टच करें</div>'+
+ '<a class="btn wa full" href="https://wa.me/919454650080?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">रिज़ल्ट जमा करें (WhatsApp)</a></div>';
+ h+='<div class="card tch"><span class="lbl">सिर्फ़ सैंपल में: बच्चों को यह हिस्सा नहीं दिखेगा</span><h2>निगरानी रिपोर्ट: '+name+'</h2>'+
  '<div class="flag '+(clean?'g':'r')+'">'+(clean?'&#9989; कोई गड़बड़ी नहीं मिली':'&#9888;&#65039; ध्यान दें: नीचे की बातें दर्ज हुईं')+'</div>'+
  '<ul class="log"><li>टेस्ट छोड़कर दूसरा ऐप/टैब खोला: <b>'+leaves.length+' बार</b>, कुल <b>'+awayTotal+' सेकंड</b></li>';
  leaves.forEach(function(l){h+='<li>'+clock(l.t)+' पर '+l.s+' सेकंड बाहर रहे</li>'});
  h+='<li>फ़ोटो ली गईं: <b>'+shots.length+'</b>'+(dark?', जिनमें <b>'+dark+'</b> अँधेरी या ढकी हुई':'')+'</li>'+(camOff.length?'<li>कैमरा बीच में बंद हुआ: <b>'+camOff.length+' बार</b></li>':'')+'</ul>';
  h+='<div class="shots">';shots.forEach(function(s){h+='<figure>'+(s.img?'<img src="'+s.img+'" alt="">':'<div style="aspect-ratio:4/3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px">फ़ोटो नहीं मिली</div>')+'<figcaption'+(s.dark?' class="dk"':'')+'>'+clock(s.t)+'<br>'+s.why+(s.dark?' • अँधेरी':'')+'</figcaption></figure>'});
- h+='</div><p class="note">इस सैंपल में ये फ़ोटो सिर्फ़ इसी फ़ोन में हैं और पेज बंद करते ही मिट जाएँगी। असली मॉक में ये अपने-आप शिक्षक तक पहुँचेंगी, जिसके लिए एक मुफ़्त स्टोरेज सेवा (जैसे Firebase) जोड़नी होगी।</p></div>';
+ h+='</div><p class="note">ऐप बदलने की गिनती और समय ऊपर के WhatsApp संदेश में आप तक पहुँचते हैं। फ़ोटो अभी सिर्फ़ इसी फ़ोन में हैं और पेज बंद करते ही मिट जाती हैं।</p></div>';
  h+='<div class="card"><h2>उत्तर देखें</h2>';Q.forEach(function(q,i){var a=ans[i];h+='<div style="margin:12px 0;border-top:1px solid #ddd;padding-top:10px"><span class="qn">प्रश्न '+(i+1)+'</span><div class="qh">'+q.h+'</div>';
  q.o.forEach(function(o,k){var cl=k===q.a?' right':(k===a?' bad':'');h+='<div class="opt'+cl+'"><span class="l">'+L(k)+'</span><span class="t">'+o+'</span></div>'});
  h+='<div class="note">'+(a===undefined?'आपने यह प्रश्न छोड़ा।':(a===q.a?'आपका उत्तर सही है।':'आपका उत्तर ('+L(a)+') गलत, सही उत्तर ('+L(q.a)+')।'))+'</div><div class="yd"><b>याद रखें :</b> '+q.y+'</div></div>'});
