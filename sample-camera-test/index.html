@@ -156,6 +156,7 @@ function camHelp(kind){
  var h='';
  if(kind==='none'){h='<b>इस ब्राउज़र में कैमरा नहीं खुल रहा।</b><br>यह लिंक शायद WhatsApp या Telegram के अंदर खुला है। ऊपर दाएँ कोने में <b>⋮ (तीन बिंदु)</b> पर टच करें और <b>“Chrome में खोलें”</b> चुनें। फिर दोबारा कोशिश करें।'}
  else if(kind==='deny'){h='<b>कैमरे की अनुमति नहीं मिली, इसलिए टेस्ट शुरू नहीं हो सकता।</b><br>ठीक करने के लिए:<br>1. ऊपर पता (लिंक) वाली पट्टी में <b>&#128274; ताले</b> या <b>⚙ निशान</b> पर टच करें।<br>2. <b>Permissions / अनुमतियाँ</b> में <b>Camera</b> को <b>Allow</b> करें।<br>3. पेज दोबारा खोलें और लाल बटन फिर दबाएँ।'+(inApp()?'<br><br>अगर यह WhatsApp/Telegram के अंदर खुला है तो <b>⋮</b> दबाकर <b>“Chrome में खोलें”</b> चुनें।':'')}
+ else if(kind==='nocam'){h='<b>इस फ़ोन या कंप्यूटर में कैमरा नहीं मिला।</b><br>यह टेस्ट कैमरे वाले मोबाइल पर ही दें।'}
  else {h='<b>कैमरा चालू नहीं हो पाया।</b><br>कोई दूसरा ऐप (जैसे वीडियो कॉल) कैमरा चला रहा हो तो उसे बंद करें, फिर लाल बटन दोबारा दबाएँ।'}
  var e=$('camErr');e.innerHTML=h;e.classList.remove('hide')}
 
@@ -168,7 +169,7 @@ function startCam(){
  $('agree').disabled=true;$('agree').textContent='कैमरा खुल रहा है…';
  getCam().then(function(s){stream=s;$('pv').srcObject=s;show('s2')}).catch(function(e){
   $('agree').disabled=false;$('agree').innerHTML='मैं सहमत हूँ, कैमरा चालू करें &#128247;';
-  camHelp(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'deny':'other')})}
+  camHelp(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'deny':(e&&e.name==='NotFoundError'?'nocam':'other'))})}
 
 function watchTrack(){if(!stream)return;stream.getVideoTracks().forEach(function(tr){tr.onended=function(){if(!done){camOff.push(Date.now());reCam()}}})}
 function reCam(){getCam().then(function(s){stream=s;$('cv').srcObject=s;watchTrack()}).catch(function(){toast('⚠️ कैमरा बंद हो गया, यह दर्ज हुआ',3000)})}
